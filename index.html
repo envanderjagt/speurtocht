@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Puzzle - Clue 1</title>
+  <title>STARTPAGINA</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 520px; margin: 4rem auto; padding: 0 1rem; }
     input, button { font-size: 1rem; padding: 0.6rem 0.9rem; }
@@ -11,8 +11,10 @@
   </style>
 </head>
 <body>
-  <h1>Clue 1</h1>
-  <p>Enter the answer to unlock the next location.</p>
+  <h1>Dark web TRIALS</h1>
+  <p>U bevindt zich op een zeer geheime site bestemd voor alleen de meest intellectuele onder ons.<p>
+  <p>Om te laten zien dat u er een van bent, wordt u uitgedaagd deze puzzelzoektocht te voltooien. Mocht u succesvol zijn, wacht er een locatie voor een beloning<p>
+  <p>Noteer uw naam om uw test te starten, alleen voornaam is voldoende, geen grapjes, wij weten alles. (gebruik geen hoofdletters aub)</p>
   <form id="puzzle-form">
     <input id="answer-input" type="text" placeholder="Type your answer..." autocomplete="off" required />
     <button type="submit">Submit</button>
@@ -20,7 +22,7 @@
   <p id="error" role="alert"></p>
 
   <script>
-    const CORRECT_ANSWER = "0.625";
+    const CORRECT_ANSWER = "lisa";
     const NEXT_PAGE = "clue2.html";
 
     document.getElementById("puzzle-form").addEventListener("submit", (event) => {
