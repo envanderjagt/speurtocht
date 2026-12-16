@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uw volgende locatie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07080a;
+      --panel: rgba(13, 16, 20, 0.92);
+      --text: #c9d1d9;
+      --muted: #6e7681;
+      --accent: #39d353;
+      --accent-dim: rgba(57, 211, 83, 0.16);
+      --danger: #ff3b30;
+      --border: #1e252d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(57, 211, 83, 0.08), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(255, 59, 48, 0.06), transparent 60%),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      color: var(--text);
+      min-height: 100vh;
+      margin: 0;
+      padding: 2rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.65;
+      letter-spacing: 0.02em;
+    }
+
+    .terminal {
+      width: 100%;
+      max-width: 680px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2rem 1.75rem;
+      box-shadow:
+        0 0 40px rgba(0, 0, 0, 0.85),
+        inset 0 0 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .status-bar {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .status-dot {
+      color: var(--accent);
+      text-shadow: 0 0 8px rgba(57, 211, 83, 0.6);
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.2rem, 3.2vw, 1.65rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: #f0f6fc;
+      text-shadow:
+        0 0 12px rgba(57, 211, 83, 0.25),
+        2px 0 rgba(255, 59, 48, 0.25);
+    }
+
+    p {
+      margin: 0 0 1.25rem;
+      font-size: 0.95rem;
+      color: #b1bac4;
+    }
+
+    .clue-frame {
+      margin: 1.25rem 0 1.5rem;
+      padding: 0.65rem;
+      background: #050608;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .clue-frame img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .clue-caption {
+      margin: 0.6rem 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    form {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    input {
+      flex: 1 1 240px;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.7rem 0.9rem;
+      color: var(--accent);
+      background: #050608;
+      border: 1px solid #2a333d;
+      border-radius: 4px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input::placeholder {
+      color: #484f58;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.7rem 1.2rem;
+      color: #07080a;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      background: #4ce666;
+      box-shadow: 0 0 16px rgba(57, 211, 83, 0.35);
+    }
+
+    #error {
+      color: var(--danger);
+      text-shadow: 0 0 8px rgba(255, 59, 48, 0.35);
+      margin-top: 0.9rem;
+      margin-bottom: 0;
+      min-height: 1.3em;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="terminal">
+    <div class="status-bar">
+      <span>// node: sector-02</span>
+      <span class="status-dot">● signal locked</span>
+    </div>
+
+    <h1>We hebben u onderschat, u bent erg goed op weg. Dit is uw volgende locatie, u kunt het herkennen aan het bord Brock 260.</h1>
+    <p>De opening naar de grote weg bevindt zich tussen twee paaltjes, een ervan heeft een kleur die de ander niet heeft, waarvoor fungeert deze kleur? Noteer enkel het belangrijkste woord.</p>
+
+    <div class="clue-frame">
+      <img src="locatie4speurtochtDUITS.png" alt="GA NAAR DE RODE STIP" />
+    </div>
+
+    <form id="puzzle-form">
+      <input id="answer-input" type="text" placeholder="Voer uw antwoord in..." autocomplete="off" required />
+      <button type="submit">Verstuur</button>
+    </form>
+    <p id="error" role="alert"></p>
+  </main>
+
+  <script>
+    const CORRECT_ANSWER = "dieren";
+    const NEXT_PAGE = "clue6.html";
+
+    document.getElementById("puzzle-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      // Normalizes comma decimals (e.g. "3,142" -> "3.142") and trims whitespace/case
+      const guess = document
+        .getElementById("answer-input")
+        .value.trim()
+        .toLowerCase()
+        .replace(",", ".");
+
+      if (guess === CORRECT_ANSWER.trim().toLowerCase().replace(",", ".")) {
+        window.location.href = NEXT_PAGE;
+      } else {
+        document.getElementById("error").textContent = "Onjuiste invoer. Het systeem wijst uw antwoord af.";
+      }
+    });
+  </script>
+</body>
+</html>
