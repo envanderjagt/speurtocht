@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOLTOOID — GEHEIME AGENCY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #ff2e93;
+      --bg-2: #ffbe0b;
+      --bg-3: #00f5d4;
+      --bg-4: #7209b7;
+      --card: rgba(16, 12, 34, 0.86);
+      --border: rgba(255, 255, 255, 0.28);
+      --text: #ffffff;
+      --soft: rgba(255, 255, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      color: var(--text);
+      background: linear-gradient(125deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--bg-4));
+      background-size: 320% 320%;
+      animation: auroraShift 12s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes auroraShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .victory-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(1.75rem, 5vw, 3rem);
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #100c22;
+      background: linear-gradient(90deg, #00f5d4, #ffbe0b, #ff4d6d);
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-family: "Syne", "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 6vw, 3.35rem);
+      line-height: 1.08;
+      margin: 0 0 1.35rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffbe0b, #00f5d4, #ff70a6, #ffffff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.35));
+    }
+
+    .message-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .message-box p {
+      margin: 0 0 1rem;
+      font-size: clamp(1rem, 2.4vw, 1.2rem);
+      line-height: 1.55;
+      color: var(--soft);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .message-box p:last-child {
+      margin-bottom: 0;
+      color: #00f5d4;
+      font-weight: 700;
+    }
+
+    .replay-btn {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: #100c22;
+      background: #ffbe0b;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .replay-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      background: #00f5d4;
+      box-shadow: 0 10px 28px rgba(0, 245, 212, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="victory-card">
+    <div class="badge">Missie Voltooid • 10 / 10</div>
+    <h1>DAT IS HELEMAAL CORRECT</h1>
+
+    <div class="message-box">
+      <p>VEEL PLEZIER MET UW BELONING EN HEBT NOG EEN FIJNE DAG, WE ZIJN ERG ONDER DE INDRUK.</p>
+      <p>WE ZULLEN VERDER CONTACT OPNEMEN, U LIJKT ERG GESCHIKT VOOR ONZE GEHEIME AGENCY</p>
+    </div>
+
+    <a class="replay-btn" href="index.html">Terug naar startpagina</a>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    const colors = ["#ff2e93", "#ffbe0b", "#00f5d4", "#8338ec", "#ff5400", "#ffffff"];
+    let pieces = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createPieces() {
+      const count = Math.min(140, Math.floor(window.innerWidth / 8));
+      pieces = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: 6 + Math.random() * 8,
+        h: 10 + Math.random() * 10,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2 + Math.random() * 3.5,
+        vx: -1.5 + Math.random() * 3,
+        angle: Math.random() * Math.PI * 2,
+        spin: -0.08 + Math.random() * 0.16
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of pieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.angle += p.spin;
+
+        if (p.y > canvas.height + 20) {
+          p.y = -20;
+          p.x = Math.random() * canvas.width;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    resizeCanvas();
+    createPieces();
+    draw();
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      createPieces();
+    });
+  </script>
+</body>
+</html>
